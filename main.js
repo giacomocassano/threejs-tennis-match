@@ -95,10 +95,10 @@ scene.add(post2);
 // --- Players ---
 function createPlayer(shirtColor, shortsColor) {
   const group = new THREE.Group();
-  const skinMat = new THREE.MeshStandardMaterial({ color: 0xf5cba7, roughness: 0.8 });
-  const shirtMat = new THREE.MeshStandardMaterial({ color: shirtColor, roughness: 0.6 });
-  const shortsMat = new THREE.MeshStandardMaterial({ color: shortsColor, roughness: 0.7 });
-  const shoeMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5 });
+  const skinMat = new THREE.MeshStandardMaterial({color: 0xf5cba7, roughness: 0.8});
+  const shirtMat = new THREE.MeshStandardMaterial({color: shirtColor, roughness: 0.6});
+  const shortsMat = new THREE.MeshStandardMaterial({color: shortsColor, roughness: 0.7});
+  const shoeMat = new THREE.MeshStandardMaterial({color: 0xffffff, roughness: 0.5});
 
   // Feet / shoes
   const shoeGeo = new THREE.BoxGeometry(0.22, 0.12, 0.35);
@@ -161,14 +161,14 @@ function createPlayer(shirtColor, shortsColor) {
 
   // Racket handle
   const handleGeo = new THREE.CylinderGeometry(0.025, 0.025, 0.4);
-  const handleMat = new THREE.MeshStandardMaterial({ color: 0x4e342e });
+  const handleMat = new THREE.MeshStandardMaterial({color: 0x4e342e});
   const handle = new THREE.Mesh(handleGeo, handleMat);
   handle.position.set(0, -0.8, 0);
   racketArm.add(handle);
 
   // Racket head (frame)
   const racketFrameGeo = new THREE.TorusGeometry(0.2, 0.025, 8, 24);
-  const racketFrameMat = new THREE.MeshStandardMaterial({ color: 0xe53935, metalness: 0.3 });
+  const racketFrameMat = new THREE.MeshStandardMaterial({color: 0xe53935, metalness: 0.3});
   const racketFrame = new THREE.Mesh(racketFrameGeo, racketFrameMat);
   racketFrame.position.set(0, -1.05, 0);
   racketFrame.rotation.x = Math.PI / 2;
@@ -176,11 +176,11 @@ function createPlayer(shirtColor, shortsColor) {
 
   // Racket strings
   const stringsGeo = new THREE.CircleGeometry(0.18, 24);
-  const stringsMat = new THREE.MeshBasicMaterial({ 
-    color: 0xffffff, 
-    transparent: true, 
-    opacity: 0.3, 
-    side: THREE.DoubleSide 
+  const stringsMat = new THREE.MeshBasicMaterial({
+    color: 0xffffff,
+    transparent: true,
+    opacity: 0.3,
+    side: THREE.DoubleSide,
   });
   const strings = new THREE.Mesh(stringsGeo, stringsMat);
   strings.position.set(0, -1.05, 0);
@@ -206,14 +206,14 @@ function createPlayer(shirtColor, shortsColor) {
 
   // Hair
   const hairGeo = new THREE.SphereGeometry(0.23, 16, 16, 0, Math.PI * 2, 0, Math.PI / 2);
-  const hairMat = new THREE.MeshStandardMaterial({ color: 0x3e2723, roughness: 0.9 });
+  const hairMat = new THREE.MeshStandardMaterial({color: 0x3e2723, roughness: 0.9});
   const hair = new THREE.Mesh(hairGeo, hairMat);
   hair.position.y = 2.12;
   group.add(hair);
 
   // Headband
   const headbandGeo = new THREE.TorusGeometry(0.23, 0.03, 8, 24);
-  const headbandMat = new THREE.MeshStandardMaterial({ color: shirtColor });
+  const headbandMat = new THREE.MeshStandardMaterial({color: shirtColor});
   const headband = new THREE.Mesh(headbandGeo, headbandMat);
   headband.position.y = 2.18;
   headband.rotation.x = Math.PI / 2;
@@ -375,14 +375,14 @@ function animate() {
   const swingSpeed = 8;
   const arm1 = player1.userData.racketArm;
   const arm2 = player2.userData.racketArm;
-  
+
   if (gameState.ballInPlay && gameState.lastHitBy === 1) {
     // Player 1 just hit — animate swing forward then back
     arm1.rotation.x = THREE.MathUtils.lerp(arm1.rotation.x, -0.8, swingSpeed * dt);
   } else {
     arm1.rotation.x = THREE.MathUtils.lerp(arm1.rotation.x, 0.3, 3 * dt);
   }
-  
+
   if (gameState.ballInPlay && gameState.lastHitBy === 2) {
     arm2.rotation.x = THREE.MathUtils.lerp(arm2.rotation.x, 0.8, swingSpeed * dt);
   } else {
